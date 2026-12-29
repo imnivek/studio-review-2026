@@ -31,7 +31,7 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <div id="app"></div>
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
-<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":950941,"d":17786282,"j":1933240,"m":9672345}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":708724,"d":13275417,"j":1085329,"m":7949708}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {};
 async function open_(name, onp) { // 下載加密檔 → 本機解密
   if (cache[name]) return cache[name];
@@ -39,7 +39,9 @@ async function open_(name, onp) { // 下載加密檔 → 本機解密
   const n = META.size[name], buf = new Uint8Array(n), rd = r.body.getReader(); let at = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; if (at + value.length > n) throw new Error('net'); buf.set(value, at); at += value.length; onp && onp(Math.min(99, Math.round(at / n * 100))); }
   if (at !== n) throw new Error('net');
-  return cache[name] = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
+  let d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
+  const h = new Uint8Array(d, 0, 2); if (h[0] === 31 && h[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); // 網頁類先壓縮再加密
+  return cache[name] = d;
 }
 $('#f').onsubmit = async e => { e.preventDefault(); const m = $('#msg'), b = $('#f button'); m.textContent = '開啟中…'; b.disabled = true;
   try { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode($('#pw').value.trim()), 'PBKDF2', false, ['deriveKey']);
