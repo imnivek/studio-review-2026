@@ -32,8 +32,10 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
 <script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":708724,"d":13275417,"j":1085329,"m":7949708}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let key; const cache = {};
-async function open_(name, onp) { // 下載加密檔 → 本機解密
+let key; const cache = {}, wait = {}, on = {};
+// 同一個檔只下載一次；背景先載時再點開，會接續顯示進度
+function open_(name, onp) { on[name] = onp; return wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; }); }
+async function get(name, onp) { // 下載加密檔 → 本機解密
   if (cache[name]) return cache[name];
   const r = await fetch(name + '.bin'); if (!r.ok) throw new Error('net');
   const n = META.size[name], buf = new Uint8Array(n), rd = r.body.getReader(); let at = 0;
@@ -46,7 +48,7 @@ async function open_(name, onp) { // 下載加密檔 → 本機解密
 $('#f').onsubmit = async e => { e.preventDefault(); const m = $('#msg'), b = $('#f button'); m.textContent = '開啟中…'; b.disabled = true;
   try { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode($('#pw').value.trim()), 'PBKDF2', false, ['deriveKey']);
     key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(META.salt), iterations: META.iter }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    $('#app').innerHTML = new TextDecoder().decode(await open_('a')); $('#gate').remove(); document.body.classList.remove('locked'); scrollTo(0, 0); start();
+    $('#app').innerHTML = new TextDecoder().decode(await open_('a')); $('#gate').remove(); document.body.classList.remove('locked'); scrollTo(0, 0); start(); if (!navigator.connection?.saveData) setTimeout(() => open_('m').catch(() => {}), 1200); // 開場先備好博物館
   } catch (err) { m.textContent = err.message === 'net' ? '連線沒有成功，請再試一次。' : '密碼不對，請再輸入一次。'; b.disabled = false; $('#pw').select(); } };
 function start() {
   document.title = $('#app h1').dataset.title;
