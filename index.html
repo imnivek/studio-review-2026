@@ -38,10 +38,13 @@ let key; const cache = {}, wait = {}, on = {};
 function open_(name, onp) { on[name] = onp; return wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; }); }
 async function load(url, n, onp) { // 大檔分段同時下載，網路不穩時每段各自重試
   const buf = new Uint8Array(n), size = n > 2e6 ? Math.ceil(n / 6) : n, got = []; const tell = () => onp && onp(Math.min(99, Math.round(got.reduce((a, b) => a + b, 0) / n * 100)));
-  const part = async i => { const from = i * size, to = Math.min(n, from + size); for (let k = 0; ; k++) { let at = from; got[i] = 0; try {
-    const r = await fetch(url, size < n ? { headers: { Range: `bytes=${from}-${to - 1}` } } : {}); if (!r.ok || (size < n && r.status !== 206)) throw new Error(r.status === 200 ? 'whole' : 'net');
-    const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; if (at + value.length > to) throw new Error('net'); buf.set(value, at); at += value.length; got[i] = at - from; tell(); } if (at !== to) throw new Error('net'); return;
-  } catch (e) { if (e.message === 'whole') throw e; if (k > 2) throw new Error('net'); await new Promise(q => setTimeout(q, 600 * (k + 1))); } } };
+  const part = async i => { const from = i * size, to = Math.min(n, from + size); let at = from, miss = 0; got[i] = 0;
+    while (at < to) { const c = new AbortController(), had = at; let w; const alive = () => { clearTimeout(w); w = setTimeout(() => c.abort(), 12000); }; // 12 秒沒有新資料就重連
+      try { alive(); const seg = size < n || at > from, r = await fetch(url, { signal: c.signal, headers: seg ? { Range: `bytes=${at}-${to - 1}` } : {} }); if (!r.ok || (seg && r.status !== 206)) throw new Error(r.status === 200 ? 'whole' : 'net');
+        const rd = r.body.getReader(); for (;;) { alive(); const { done, value } = await rd.read(); if (done) break; if (at + value.length > to) throw new Error('net'); buf.set(value, at); at += value.length; got[i] = at - from; tell(); }
+      } catch (e) { if (e.message === 'whole') throw e; } finally { clearTimeout(w); }
+      if (at < to) { miss = at > had ? 0 : miss + 1; if (miss > 7) throw new Error('net'); await new Promise(q => setTimeout(q, 500 * (miss + 1))); } // 從斷點接著載
+    } };
   try { await Promise.all(Array.from({ length: Math.ceil(n / size) }, (_, i) => part(i))); }
   catch (e) { if (e.message !== 'whole') throw e; const b = new Uint8Array(await (await fetch(url)).arrayBuffer()); if (b.length !== n) throw new Error('net'); return b; } // 伺服器不支援分段
   return buf;
