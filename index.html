@@ -33,7 +33,7 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <div id="app"></div>
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
-<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":796886,"d":13275417,"j":1085329,"m":7949708,"q":86304,"4t":8824783},"tag":{"1s":"e621e185be94","1t":"92885d328b6a","2s":"b5d3c9ea55fb","2t":"95c299e9abb5","3s":"dad6fac27139","3t":"303f554327df","a":"61e7b24d27af","d":"dbcd3a6acf15","j":"826b4daba697","m":"114d0f3e875b","q":"9f2b52aa0ef3","4t":"cf62572dd05c"}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":796886,"d":13275417,"j":1085329,"m":7949708,"q":86304,"4t":8787844},"tag":{"1s":"e621e185be94","1t":"92885d328b6a","2s":"b5d3c9ea55fb","2t":"95c299e9abb5","3s":"dad6fac27139","3t":"303f554327df","a":"61e7b24d27af","d":"dbcd3a6acf15","j":"826b4daba697","m":"114d0f3e875b","q":"9f2b52aa0ef3","4t":"02cda0fad88c"}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {}, wait = {}, on = {};
 // 同一個檔只下載一次；背景先載時再點開，會接續顯示進度
 let want = null; const live = new Map(); // want：使用者最後點的檔案；其他下載先中止讓出網速，之後從斷點接續
