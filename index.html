@@ -36,16 +36,17 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":796886,"d":13275417,"j":1085329,"m":7949708,"q":86304,"4t":8824783},"tag":{"1s":"e621e185be94","1t":"92885d328b6a","2s":"b5d3c9ea55fb","2t":"95c299e9abb5","3s":"dad6fac27139","3t":"303f554327df","a":"61e7b24d27af","d":"dbcd3a6acf15","j":"826b4daba697","m":"114d0f3e875b","q":"9f2b52aa0ef3","4t":"cf62572dd05c"}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {}, wait = {}, on = {};
 // 同一個檔只下載一次；背景先載時再點開，會接續顯示進度
-let busy = 0; // 使用者正在等的檔案數；背景先載的會讓路
-function open_(name, onp) { on[name] = onp || on[name]; if (onp) busy++; return (wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; })).finally(() => { if (onp) busy--; }); }
+let want = null; const live = new Map(); // want：使用者最後點的檔案；其他下載先中止讓出網速，之後從斷點接續
+function open_(name, onp) { if (onp) { on[name] = onp; if (!cache[name]) { want = name; for (const [c, n] of live) if (n !== name) c.abort(); } }
+  return (wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; })).finally(() => { if (want === name) want = null; }); }
 async function load(url, n, onp, name) { // 大檔分段同時下載，網路不穩時每段各自重試
   const buf = new Uint8Array(n), size = n > 2e6 ? Math.ceil(n / 6) : n, got = []; const tell = () => onp && onp(Math.min(99, Math.round(got.reduce((a, b) => a + b, 0) / n * 100)));
   const part = async i => { const from = i * size, to = Math.min(n, from + size); let at = from, miss = 0; got[i] = 0;
     while (at < to) { const c = new AbortController(), had = at; let w; const alive = () => { clearTimeout(w); w = setTimeout(() => c.abort(), 20000); }; // 20 秒沒有新資料就重連
-      while (busy && !on[name]) await new Promise(q => setTimeout(q, 250)); try { alive(); const seg = size < n || at > from, r = await fetch(url, { signal: c.signal, headers: seg ? { Range: `bytes=${at}-${to - 1}` } : {} }); if (!r.ok || (seg && r.status !== 206)) throw new Error(r.status === 200 ? 'whole' : 'net');
-        const rd = r.body.getReader(); for (;;) { while (busy && !on[name]) { alive(); await new Promise(q => setTimeout(q, 250)); } alive(); const { done, value } = await rd.read(); if (done) break; if (at + value.length > to) throw new Error('net'); buf.set(value, at); at += value.length; got[i] = at - from; tell(); }
-      } catch (e) { if (e.message === 'whole') throw e; } finally { clearTimeout(w); }
-      if (at < to) { miss = at > had ? 0 : miss + 1; if (miss > 7) throw new Error('net'); await new Promise(q => setTimeout(q, 500 * (miss + 1))); } // 從斷點接著載
+      const yields = () => want && want !== name; while (yields()) await new Promise(q => setTimeout(q, 250)); live.set(c, name); try { alive(); const seg = size < n || at > from, r = await fetch(url, { signal: c.signal, headers: seg ? { Range: `bytes=${at}-${to - 1}` } : {} }); if (!r.ok || (seg && r.status !== 206)) throw new Error(r.status === 200 ? 'whole' : 'net');
+        const rd = r.body.getReader(); for (;;) { alive(); const { done, value } = await rd.read(); if (done) break; if (at + value.length > to) throw new Error('net'); buf.set(value, at); at += value.length; got[i] = at - from; tell(); }
+      } catch (e) { if (e.message === 'whole') throw e; } finally { clearTimeout(w); live.delete(c); }
+      if (at < to) { if (yields()) continue; miss = at > had ? 0 : miss + 1; if (miss > 7) throw new Error('net'); await new Promise(q => setTimeout(q, 500 * (miss + 1))); } // 從斷點接著載
     } };
   try { await Promise.all(Array.from({ length: Math.ceil(n / size) }, (_, i) => part(i))); }
   catch (e) { if (e.message !== 'whole') throw e; const b = new Uint8Array(await (await fetch(url)).arrayBuffer()); if (b.length !== n) throw new Error('net'); return b; } // 伺服器不支援分段
