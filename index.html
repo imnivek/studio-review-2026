@@ -25,13 +25,14 @@ section{padding:clamp(84px,11vw,176px) var(--pad)}h2{font-size:clamp(30px,3.9vw,
 footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#46504C}
 #view{position:fixed;inset:0;z-index:50;background:var(--noir);display:flex;flex-direction:column;color:var(--ivory)}#x{align-self:flex-end;min-height:48px;padding:0 22px;font-size:16px;flex:none}#fr{flex:1;width:100%;border:0;min-height:0}#load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:22px;pointer-events:none}
 @media(max-width:760px){.films{grid-template-columns:1fr;gap:64px}.film:nth-child(n){margin-top:0}.shots{columns:1}.deck{grid-template-columns:1fr}.deck figure{margin-left:calc(var(--pad)*-1);order:-1}.todo li{grid-template-columns:1fr}.bar{height:64px}}
+.quote{background:#E9DFD2;padding-top:0;padding-bottom:56px}.quote .go{margin-top:0}.quote p{margin-top:12px;font-size:15px;color:#46504C}
 </style></head><body class="locked">
 <main id="gate"><form id="f"><h1>作品審閱</h1><label for="pw">請輸入密碼</label>
 <div class="row"><input id="pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required><button>進入</button></div><p id="msg" role="status"></p></form></main>
 <div id="app"></div>
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
-<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":708724,"d":13275417,"j":1085329,"m":7949708}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":708823,"d":13275417,"j":1085329,"m":7949708,"q":86304}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {}, wait = {}, on = {};
 // 同一個檔只下載一次；背景先載時再點開，會接續顯示進度
 function open_(name, onp) { on[name] = onp; return wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; }); }
