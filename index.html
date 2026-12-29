@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>作品審閱</title>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap">
+<style>:root{--noir:#0D1F1C;--green:#184B44;--ivory:#F3EDE4;--skin:#D9B3A6;--clay:#8C4A34;--gold:#B99A63;--ink:#1D2623;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC",sans-serif;--pad:clamp(22px,6vw,104px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--ivory)}body{margin:0;color:var(--ink);background:var(--ivory);font:400 17px/1.95 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{background:var(--noir)}body.noscroll{overflow:hidden}h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.03em;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+#gate{min-height:100svh;display:grid;place-items:center;color:var(--ivory);padding:var(--pad)}#gate form{width:min(380px,100%)}#gate h1{font-size:34px;margin-bottom:44px}#gate label{font-size:15px;color:#D8D0C4}
+.row{display:flex;border-bottom:1px solid var(--gold);margin-top:8px}.row input{flex:1;min-width:0;background:none;border:0;color:var(--ivory);font:400 20px/1 var(--sans);padding:14px 0;outline:0}.row:focus-within{border-color:var(--ivory)}.row button{padding:0 4px 0 20px;min-height:48px}#msg{min-height:2em;margin-top:14px;font-size:15px;color:var(--skin)}
+.hero{position:relative;color:var(--ivory);background:var(--noir);min-height:min(92svh,960px);display:flex;align-items:flex-end;padding:var(--pad);isolation:isolate}
+.hero img,.jour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.hero h1{font-size:clamp(38px,6.2vw,96px);line-height:1.28}.hero p{margin-top:22px;max-width:30em;color:#EDE5DA}
+.hero:after,.jour:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,31,28,.82),rgba(13,31,28,.12) 62%)}
+.go{display:inline-block;margin-top:30px;min-height:48px;font-family:var(--serif);font-size:20px;letter-spacing:.06em;border-bottom:1px solid var(--gold);padding:6px 0}.go:hover{border-bottom-width:2px}
+section{padding:clamp(84px,11vw,176px) var(--pad)}h2{font-size:clamp(30px,3.9vw,58px);line-height:1.38}.lead{margin-top:20px;max-width:34em}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,72px);margin-top:clamp(44px,6vw,84px)}.film:nth-child(2){margin-top:clamp(0px,7vw,110px)}.film:nth-child(3){margin-top:clamp(0px,3vw,46px)}
+.stage{position:relative;aspect-ratio:9/16;background:var(--noir)}.stage video{width:100%;height:100%;object-fit:cover}.play{position:absolute;left:0;bottom:0;background:var(--noir);color:var(--ivory);min-width:104px;min-height:52px;padding:0 22px;font-family:var(--serif);font-size:18px}
+.film h3{font-size:clamp(21px,1.8vw,27px);line-height:1.5;margin-top:22px}.film p{margin-top:6px;font-size:16px;color:#46504C}.sw{display:flex;gap:22px;margin-top:10px;font-size:15px}.sw button{min-height:44px;color:#5C6661;border-bottom:1px solid transparent}.sw [aria-pressed=true]{color:var(--ink);border-color:var(--clay)}
+.jour{position:relative;isolation:isolate;min-height:100svh;color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}.jour .lead{color:#EDE5DA}
+.micro{background:var(--green);color:var(--ivory)}.bar{display:flex;margin-top:clamp(40px,5vw,72px);height:96px}.bar i{flex:var(--n) 0 0;background:var(--c)}.shots{list-style:none;columns:2;column-gap:clamp(28px,6vw,110px);margin-top:36px}.shots li{break-inside:avoid;display:grid;grid-template-columns:5.2em 1fr;gap:0 14px;padding:13px 0;border-bottom:1px solid rgba(243,237,228,.22);line-height:1.7}.shots span{font-variant-numeric:tabular-nums;color:var(--skin)}.shots b{font-family:var(--serif);font-weight:500}.shots em{grid-column:2;font-style:normal;font-size:15.5px;color:#DCD7CB}.links{display:flex;flex-wrap:wrap;gap:0 44px}
+.deck{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,110px);align-items:center}.deck figure{margin-right:calc(var(--pad)*-1)}.deck img{width:100%}
+.todo{background:#E9DFD2}.todo ol{margin-top:44px;list-style:none;max-width:62em}.todo li{display:grid;grid-template-columns:minmax(9em,1fr) 3fr;gap:8px 40px;padding:22px 0;border-top:1px solid rgba(29,38,35,.28)}.todo b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.6}
+footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#46504C}
+#view{position:fixed;inset:0;z-index:50;background:var(--noir);display:flex;flex-direction:column;color:var(--ivory)}#x{align-self:flex-end;min-height:48px;padding:0 22px;font-size:16px;flex:none}#fr{flex:1;width:100%;border:0;min-height:0}#load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:22px;pointer-events:none}
+@media(max-width:760px){.films{grid-template-columns:1fr;gap:64px}.film:nth-child(n){margin-top:0}.shots{columns:1}.deck{grid-template-columns:1fr}.deck figure{margin-left:calc(var(--pad)*-1);order:-1}.todo li{grid-template-columns:1fr}.bar{height:64px}}
+</style></head><body class="locked">
+<main id="gate"><form id="f"><h1>作品審閱</h1><label for="pw">請輸入密碼</label>
+<div class="row"><input id="pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required><button>進入</button></div><p id="msg" role="status"></p></form></main>
+<div id="app"></div>
+<div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
+<noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":425784,"d":17786282,"j":1933240,"p":63749,"s":44992}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let key; const cache = {};
+async function open_(name, onp) { // 下載加密檔 → 本機解密
+  if (cache[name]) return cache[name];
+  const r = await fetch(name + '.bin'); if (!r.ok) throw new Error('net');
+  const n = META.size[name], buf = new Uint8Array(n), rd = r.body.getReader(); let at = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; if (at + value.length > n) throw new Error('net'); buf.set(value, at); at += value.length; onp && onp(Math.min(99, Math.round(at / n * 100))); }
+  if (at !== n) throw new Error('net');
+  return cache[name] = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
+}
+$('#f').onsubmit = async e => { e.preventDefault(); const m = $('#msg'), b = $('#f button'); m.textContent = '開啟中…'; b.disabled = true;
+  try { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode($('#pw').value.trim()), 'PBKDF2', false, ['deriveKey']);
+    key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(META.salt), iterations: META.iter }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    $('#app').innerHTML = new TextDecoder().decode(await open_('a')); $('#gate').remove(); document.body.classList.remove('locked'); scrollTo(0, 0); start();
+  } catch (err) { m.textContent = err.message === 'net' ? '連線沒有成功，請再試一次。' : '密碼不對，請再輸入一次。'; b.disabled = false; $('#pw').select(); } };
+function start() {
+  document.title = $('#app h1').dataset.title;
+  // 影片：同一支可切換兩種旁白，切換時接著原本的秒數播
+  document.querySelectorAll('.film').forEach(el => { let cur = 't', tok = 0; const v = el.querySelector('video'), p = el.querySelector('.play'), sw = el.querySelectorAll('.sw button');
+    const load = async (w, at) => { const t = ++tok; cur = w; p.hidden = false; p.disabled = true; p.textContent = '載入中'; v.pause();
+      try { const d = await open_(el.dataset[w], n => { if (t === tok) p.textContent = '載入 ' + n + '%'; }); if (t !== tok) return;
+        if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(new Blob([d], { type: 'video/mp4' })); v.onloadedmetadata = () => { if (at) v.currentTime = at; };
+        document.querySelectorAll('video').forEach(o => o !== v && o.pause()); p.hidden = true; p.disabled = false; v.controls = true; el.classList.add('ready');
+        v.play().catch(() => {});
+      } catch { if (t === tok) { p.disabled = false; p.textContent = '再試一次'; } } };
+    p.onclick = () => load(cur, v.currentTime || 0);
+    v.onplay = () => document.querySelectorAll('video').forEach(o => o !== v && o.pause());
+    sw.forEach(b => b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; sw.forEach(o => o.setAttribute('aria-pressed', o === b)); if (el.classList.contains('ready') || p.disabled) load(b.dataset.w, v.currentTime || 0); else cur = b.dataset.w; }); });
+  let url, from, tk = 0; const V = $('#view'), fr = $('#fr'), L = $('#load');
+  const close = () => { tk++; V.hidden = true; fr.src = 'about:blank'; document.body.classList.remove('noscroll'); if (url) URL.revokeObjectURL(url); url = null; from && from.focus(); };
+  $('#x').onclick = close; addEventListener('keydown', e => e.key === 'Escape' && !V.hidden && close());
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => { from = b; const t = ++tk; V.hidden = false; document.body.classList.add('noscroll'); L.hidden = false; L.textContent = '載入中'; $('#x').focus();
+    try { const d = await open_(b.dataset.open, n => { if (t === tk) L.textContent = '載入 ' + n + '%'; }); if (t !== tk) return; url = URL.createObjectURL(new Blob([d], { type: 'text/html;charset=utf-8' })); fr.onload = () => { L.hidden = true; try { fr.contentWindow.focus(); fr.contentWindow.addEventListener('keydown', e => e.key === 'Escape' && close()); } catch {} }; fr.src = url; }
+    catch { L.textContent = '連線沒有成功，請關閉後再試一次。'; } });
+}
+</script></body></html>
