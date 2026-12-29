@@ -33,16 +33,17 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <div id="app"></div>
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
-<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":796886,"d":13275417,"j":1085329,"m":7949708,"q":86304,"4t":14804641},"tag":{"1s":"e621e185be94","1t":"92885d328b6a","2s":"b5d3c9ea55fb","2t":"95c299e9abb5","3s":"dad6fac27139","3t":"303f554327df","a":"61e7b24d27af","d":"dbcd3a6acf15","j":"826b4daba697","m":"114d0f3e875b","q":"9f2b52aa0ef3","4t":"1daa4c97f932"}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":796886,"d":13275417,"j":1085329,"m":7949708,"q":86304,"4t":8824783},"tag":{"1s":"e621e185be94","1t":"92885d328b6a","2s":"b5d3c9ea55fb","2t":"95c299e9abb5","3s":"dad6fac27139","3t":"303f554327df","a":"61e7b24d27af","d":"dbcd3a6acf15","j":"826b4daba697","m":"114d0f3e875b","q":"9f2b52aa0ef3","4t":"cf62572dd05c"}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {}, wait = {}, on = {};
 // 同一個檔只下載一次；背景先載時再點開，會接續顯示進度
-function open_(name, onp) { on[name] = onp; return wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; }); }
-async function load(url, n, onp) { // 大檔分段同時下載，網路不穩時每段各自重試
+let busy = 0; // 使用者正在等的檔案數；背景先載的會讓路
+function open_(name, onp) { on[name] = onp || on[name]; if (onp) busy++; return (wait[name] ||= get(name, n => on[name]?.(n)).catch(e => { delete wait[name]; throw e; })).finally(() => { if (onp) busy--; }); }
+async function load(url, n, onp, name) { // 大檔分段同時下載，網路不穩時每段各自重試
   const buf = new Uint8Array(n), size = n > 2e6 ? Math.ceil(n / 6) : n, got = []; const tell = () => onp && onp(Math.min(99, Math.round(got.reduce((a, b) => a + b, 0) / n * 100)));
   const part = async i => { const from = i * size, to = Math.min(n, from + size); let at = from, miss = 0; got[i] = 0;
     while (at < to) { const c = new AbortController(), had = at; let w; const alive = () => { clearTimeout(w); w = setTimeout(() => c.abort(), 20000); }; // 20 秒沒有新資料就重連
-      try { alive(); const seg = size < n || at > from, r = await fetch(url, { signal: c.signal, headers: seg ? { Range: `bytes=${at}-${to - 1}` } : {} }); if (!r.ok || (seg && r.status !== 206)) throw new Error(r.status === 200 ? 'whole' : 'net');
-        const rd = r.body.getReader(); for (;;) { alive(); const { done, value } = await rd.read(); if (done) break; if (at + value.length > to) throw new Error('net'); buf.set(value, at); at += value.length; got[i] = at - from; tell(); }
+      while (busy && !on[name]) await new Promise(q => setTimeout(q, 250)); try { alive(); const seg = size < n || at > from, r = await fetch(url, { signal: c.signal, headers: seg ? { Range: `bytes=${at}-${to - 1}` } : {} }); if (!r.ok || (seg && r.status !== 206)) throw new Error(r.status === 200 ? 'whole' : 'net');
+        const rd = r.body.getReader(); for (;;) { while (busy && !on[name]) { alive(); await new Promise(q => setTimeout(q, 250)); } alive(); const { done, value } = await rd.read(); if (done) break; if (at + value.length > to) throw new Error('net'); buf.set(value, at); at += value.length; got[i] = at - from; tell(); }
       } catch (e) { if (e.message === 'whole') throw e; } finally { clearTimeout(w); }
       if (at < to) { miss = at > had ? 0 : miss + 1; if (miss > 7) throw new Error('net'); await new Promise(q => setTimeout(q, 500 * (miss + 1))); } // 從斷點接著載
     } };
@@ -54,7 +55,7 @@ async function get(name, onp) { // 下載加密檔 → 本機解密
   if (cache[name]) return cache[name];
   const n = META.size[name], url = name + '.bin?t=' + META.tag[name], box = await (window.caches?.open('review').catch(() => null)); let buf = null;
   const hit = await box?.match(url).catch(() => null); if (hit) { const h = new Uint8Array(await hit.arrayBuffer()); if (h.length === n) buf = h; } // 開過的檔（仍是加密狀態）留在裝置裡，下次直接開
-  if (!buf) { buf = await load(url, n, onp); box?.put(url, new Response(buf.slice())).catch(() => {}); }
+  if (!buf) { buf = await load(url, n, onp, name); box?.put(url, new Response(buf.slice())).catch(() => {}); }
   let d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
   const h = new Uint8Array(d, 0, 2); if (h[0] === 31 && h[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); // 網頁類先壓縮再加密
   return cache[name] = d;
