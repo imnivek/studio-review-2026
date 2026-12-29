@@ -31,7 +31,7 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <div id="app"></div>
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
-<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":423567,"d":17786282,"j":1933240}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":950941,"d":17786282,"j":1933240,"m":9672345}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {};
 async function open_(name, onp) { // 下載加密檔 → 本機解密
   if (cache[name]) return cache[name];
@@ -63,7 +63,7 @@ function start() {
   const close = () => { tk++; V.hidden = true; fr.src = 'about:blank'; document.body.classList.remove('noscroll'); if (url) URL.revokeObjectURL(url); url = null; from && from.focus(); };
   $('#x').onclick = close; addEventListener('keydown', e => e.key === 'Escape' && !V.hidden && close());
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => { from = b; const t = ++tk; V.hidden = false; document.body.classList.add('noscroll'); L.hidden = false; L.textContent = '載入中'; $('#x').focus();
-    try { const d = await open_(b.dataset.open, n => { if (t === tk) L.textContent = '載入 ' + n + '%'; }); if (t !== tk) return; url = URL.createObjectURL(new Blob([d], { type: 'text/html;charset=utf-8' })); fr.onload = () => { L.hidden = true; try { fr.contentWindow.focus(); fr.contentWindow.addEventListener('keydown', e => e.key === 'Escape' && close()); } catch {} }; fr.src = url; }
+    try { const d = await open_(b.dataset.open, n => { if (t === tk) L.textContent = '載入 ' + n + '%'; }); if (t !== tk) return; url = URL.createObjectURL(new Blob([d], { type: 'text/html;charset=utf-8' })); fr.onload = () => { L.hidden = true; try { fr.contentWindow.focus(); fr.contentWindow.addEventListener('keydown', e => e.key === 'Escape' && b.dataset.open !== 'm' && close()); } catch {} }; fr.src = url; }
     catch { L.textContent = '連線沒有成功，請關閉後再試一次。'; } });
 }
 </script></body></html>
