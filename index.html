@@ -19,7 +19,7 @@ section{padding:clamp(84px,11vw,176px) var(--pad)}h2{font-size:clamp(30px,3.9vw,
 .stage{position:relative;aspect-ratio:9/16;background:var(--noir)}.stage video{width:100%;height:100%;object-fit:cover}.play{position:absolute;left:0;bottom:0;background:var(--noir);color:var(--ivory);min-width:104px;min-height:52px;padding:0 22px;font-family:var(--serif);font-size:18px}
 .film h3{font-size:clamp(21px,1.8vw,27px);line-height:1.5;margin-top:22px}.film p{margin-top:6px;font-size:16px;color:#46504C}.sw{display:flex;gap:22px;margin-top:10px;font-size:15px}.sw button{min-height:44px;color:#5C6661;border-bottom:1px solid transparent}.sw [aria-pressed=true]{color:var(--ink);border-color:var(--clay)}
 .jour{position:relative;isolation:isolate;min-height:100svh;color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}.jour .lead{color:#EDE5DA}
-.micro{background:var(--green);color:var(--ivory)}.bar{display:flex;margin-top:clamp(40px,5vw,72px);height:96px}.bar i{flex:var(--n) 0 0;background:var(--c)}.shots{list-style:none;columns:2;column-gap:clamp(28px,6vw,110px);margin-top:36px}.shots li{break-inside:avoid;display:grid;grid-template-columns:5.2em 1fr;gap:0 14px;padding:13px 0;border-bottom:1px solid rgba(243,237,228,.22);line-height:1.7}.shots span{font-variant-numeric:tabular-nums;color:var(--skin)}.shots b{font-family:var(--serif);font-weight:500}.shots em{grid-column:2;font-style:normal;font-size:15.5px;color:#DCD7CB}.links{display:flex;flex-wrap:wrap;gap:0 44px}
+
 .deck{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,110px);align-items:center}.deck figure{margin-right:calc(var(--pad)*-1)}.deck img{width:100%}
 .todo{background:#E9DFD2}.todo ol{margin-top:44px;list-style:none;max-width:62em}.todo li{display:grid;grid-template-columns:minmax(9em,1fr) 3fr;gap:8px 40px;padding:22px 0;border-top:1px solid rgba(29,38,35,.28)}.todo b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.6}
 footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#46504C}
@@ -31,7 +31,7 @@ footer{padding:36px var(--pad) 56px;font-size:14.5px;background:#E9DFD2;color:#4
 <div id="app"></div>
 <div id="view" hidden role="dialog" aria-modal="true" aria-label="作品檢視"><button id="x" type="button">關閉</button><p id="load"></p><iframe id="fr" title="作品內容" allow="fullscreen; autoplay"></iframe></div>
 <noscript><p style="padding:2em">請開啟瀏覽器的 JavaScript 再瀏覽。</p></noscript>
-<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":425784,"d":17786282,"j":1933240,"p":66002,"s":45397}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+<script>const META = {"salt":"KFZLk7TT77PvRhFSKzLOrw==","iter":1000000,"size":{"1s":8296661,"1t":8294248,"2s":14887262,"2t":14907334,"3s":7305185,"3t":7308833,"a":423567,"d":17786282,"j":1933240}}, $ = s => document.querySelector(s), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let key; const cache = {};
 async function open_(name, onp) { // 下載加密檔 → 本機解密
   if (cache[name]) return cache[name];
